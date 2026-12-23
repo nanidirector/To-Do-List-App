@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow | To-Do List</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="dist/app.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Navigation -->
+
+        <nav class="navbar">
+
+            <div class="logo">
+                <span class="logo-icon">✓</span>
+                TaskFlow
+            </div>
+
+            <span class="storage-status" id="storage-status">
+                Saved locally
+            </span>
+
+        </nav>
+
+        <main class="container">
+
+            <!-- Dashboard Header -->
+
+            <header class="dashboard">
+
+                <svg class="landscape"
+                    viewBox="0 0 450 220"
+                    preserveAspectRatio="xMaxYMax slice"
+                    aria-hidden="true">
+
+                    <circle cx="335" cy="78" r="58"
+                        fill="#ffffff" opacity="0.08"/>
+
+                    <circle cx="335" cy="78" r="43"
+                        fill="#ffffff" opacity="0.12"/>
+
+                    <circle cx="335" cy="78" r="31"
+                        fill="#ffdfb0"/>
+
+                    <g fill="#ffffff" opacity="0.8">
+                        <circle cx="150" cy="40" r="2"/>
+                        <circle cx="235" cy="62" r="2"/>
+                        <circle cx="280" cy="28" r="1.5"/>
+                        <circle cx="410" cy="32" r="2"/>
+                        <circle cx="200" cy="95" r="1.5"/>
+                    </g>
+
+                    <path
+                        d="M0 220 L120 155 L190 105
+                        L245 150 L320 90 L400 145
+                        L450 105 V220 Z"
+                        fill="#a7a0ef"/>
+
+                    <path
+                        d="M0 220 L130 178 L235 125
+                        L290 155 L385 112 L450 165
+                        V220 Z"
+                        fill="#7367d2"/>
+
+                    <path
+                        d="M0 220 Q100 165 200 185
+                        Q320 205 450 130 V220 Z"
+                        fill="#5046ae"/>
+
+                    <path
+                        d="M0 220 Q140 205 245 190
+                        Q350 155 450 185 V220 Z"
+                        fill="#373085"/>
+
+                    <g fill="#29246d">
+                        <path d="M395 180 L410 135 L425 180 Z"/>
+                        <path d="M370 185 L382 150 L394 185 Z"/>
+                        <path d="M330 198 L343 155 L356 198 Z"/>
+                        <path d="M410 200 L430 145 L450 200 Z"/>
+                    </g>
+
+                </svg>
+
+                <div class="dashboard-content">
+
+                    <p id="current-date"></p>
+
+                    <h1>My Tasks</h1>
+
+                    <p id="task-summary">
+                        0 of 0 tasks completed
+                    </p>
+
+                    <div class="progress-container">
+                        <div id="progress-bar"></div>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <div class="content">
+
+                <!-- Add Task Form -->
+
+                <form id="task-form">
+
+                    <div class="input-group">
+
+                        <label for="task-name">
+                            Task name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="task-name"
+                            placeholder="What needs to be done?"
+                            maxlength="150"
+                            autocomplete="off"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label for="due-date">
+                            Due date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="due-date"
+                            required
+                        >
+
+                    </div>
+
+                    <button type="submit" class="add-btn">
+                        <span>+</span> Add Task
+                    </button>
+
+                </form>
+
+                <!-- Task Filters -->
+
+                <div class="filters">
+
+                    <button
+                        class="filter-btn active"
+                        data-filter="all"
+                        aria-pressed="true">
+                        All
+                        <span id="all-count">0</span>
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-filter="pending"
+                        aria-pressed="false">
+                        Pending
+                        <span id="pending-count">0</span>
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-filter="completed"
+                        aria-pressed="false">
+                        Completed
+                        <span id="completed-count">0</span>
+                    </button>
+
+                </div>
+
+                <!-- Task List -->
+
+                <ul id="task-list"></ul>
+
+                <!-- Empty State -->
+
+                <div class="empty-state" id="empty-state">
+
+                    <div class="empty-icon">
+
+                        <svg width="48" height="48"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true">
+
+                            <rect x="5" y="4"
+                                width="14" height="17"
+                                rx="3"/>
+
+                            <rect x="9" y="2"
+                                width="6" height="4"
+                                rx="1" fill="#eeecff"/>
+
+                            <path d="M9 13l2 2 4-5"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3 id="empty-title">No tasks yet</h3>
+
+                    <p id="empty-message">
+                        Add your first task to get started.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <footer>
+            Built with HTML, CSS & TypeScript
+        </footer>
+
+    </div>
+
+</body>
+
+</html>

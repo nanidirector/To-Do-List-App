@@ -1,6 +1,4 @@
-// ========================================
-// 1. INTERFACE AND TYPES
-// ========================================
+
 
 interface Task {
     id: string;
@@ -12,9 +10,6 @@ interface Task {
 type FilterType = "all" | "pending" | "completed";
 
 
-// ========================================
-// 2. DOM ELEMENTS
-// ========================================
 
 const taskForm = document.getElementById(
     "task-form"
@@ -78,9 +73,6 @@ const filterButtons =
     );
 
 
-// ========================================
-// 3. APPLICATION STATE
-// ========================================
 
 const STORAGE_KEY: string = "taskflow-tasks";
 
@@ -88,10 +80,6 @@ let tasks: Task[] = loadTasks();
 
 let currentFilter: FilterType = "all";
 
-
-// ========================================
-// 4. DISPLAY CURRENT DATE
-// ========================================
 
 function displayCurrentDate(): void {
 
@@ -106,11 +94,6 @@ function displayCurrentDate(): void {
         });
 
 }
-
-
-// ========================================
-// 5. SAVE TASKS TO LOCALSTORAGE
-// ========================================
 
 function saveTasks(): void {
 
@@ -138,9 +121,6 @@ function saveTasks(): void {
 }
 
 
-// ========================================
-// 6. VALIDATE STORED TASKS
-// ========================================
 
 function isTask(value: unknown): value is Task {
 
@@ -159,10 +139,6 @@ function isTask(value: unknown): value is Task {
 
 }
 
-
-// ========================================
-// 7. LOAD TASKS FROM LOCALSTORAGE
-// ========================================
 
 function loadTasks(): Task[] {
 
@@ -198,10 +174,6 @@ function loadTasks(): Task[] {
 
 }
 
-
-// ========================================
-// 8. ADD A NEW TASK
-// ========================================
 
 function addTask(event: Event): void {
 
@@ -244,10 +216,6 @@ function addTask(event: Event): void {
 }
 
 
-// ========================================
-// 9. TOGGLE TASK COMPLETION
-// ========================================
-
 function toggleTask(id: string): void {
 
     const task: Task | undefined = tasks.find(
@@ -267,10 +235,6 @@ function toggleTask(id: string): void {
 }
 
 
-// ========================================
-// 10. DELETE A TASK
-// ========================================
-
 function deleteTask(id: string): void {
 
     tasks = tasks.filter(
@@ -283,10 +247,6 @@ function deleteTask(id: string): void {
 
 }
 
-
-// ========================================
-// 11. FILTER TASKS
-// ========================================
 
 function getFilteredTasks(): Task[] {
 
@@ -312,11 +272,6 @@ function getFilteredTasks(): Task[] {
 
 }
 
-
-// ========================================
-// 12. CHANGE ACTIVE FILTER
-// ========================================
-
 function setFilter(filter: FilterType): void {
 
     currentFilter = filter;
@@ -339,11 +294,6 @@ function setFilter(filter: FilterType): void {
 
 }
 
-
-// ========================================
-// 13. CHECK OVERDUE TASKS
-// ========================================
-
 function isOverdue(dueDate: string): boolean {
 
     const today: Date = new Date();
@@ -359,9 +309,6 @@ function isOverdue(dueDate: string): boolean {
 }
 
 
-// ========================================
-// 14. FORMAT DUE DATE
-// ========================================
 
 function formatDate(date: string): string {
 
@@ -381,10 +328,6 @@ function formatDate(date: string): string {
 
 }
 
-
-// ========================================
-// 15. UPDATE DASHBOARD
-// ========================================
 
 function updateDashboard(): void {
 
@@ -414,11 +357,6 @@ function updateDashboard(): void {
 
 }
 
-
-// ========================================
-// 16. DISPLAY EMPTY STATE
-// ========================================
-
 function updateEmptyState(): void {
 
     if (tasks.length === 0) {
@@ -446,10 +384,6 @@ function updateEmptyState(): void {
 
 }
 
-
-// ========================================
-// 17. CREATE TASK HTML ELEMENT
-// ========================================
 
 function createTaskElement(task: Task): HTMLLIElement {
 
@@ -593,11 +527,6 @@ function createTaskElement(task: Task): HTMLLIElement {
 
 }
 
-
-// ========================================
-// 18. RENDER ALL TASKS
-// ========================================
-
 function renderTasks(): void {
 
     taskList.replaceChildren();
@@ -625,12 +554,6 @@ function renderTasks(): void {
     updateDashboard();
 
 }
-
-
-// ========================================
-// 19. EVENT LISTENERS
-// ========================================
-
 taskForm.addEventListener("submit", addTask);
 
 filterButtons.forEach((button) => {
@@ -645,11 +568,6 @@ filterButtons.forEach((button) => {
     });
 
 });
-
-
-// ========================================
-// 20. INITIALIZE APPLICATION
-// ========================================
 
 displayCurrentDate();
 
